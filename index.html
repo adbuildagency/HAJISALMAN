@@ -4,9 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="referrer" content="no-referrer">
+
 <title>HAJI SALMAN™️</title>
 
 <style>
+
 * {
   margin:0;
   padding:0;
@@ -85,6 +87,9 @@ h1 {
   background:linear-gradient(110deg,#078dd2,#06aaff,#008fe0);
   color:white;
   text-decoration:none;
+  border:0;
+  cursor:pointer;
+  font-family:inherit;
   font-size:16px;
   font-weight:750;
   box-shadow:0 0 12px #00aaff,0 0 22px #007bbd;
@@ -115,13 +120,36 @@ h1 {
 }
 
 @media(prefers-reduced-motion:reduce) {
-  .telegram-btn::before {animation:none;}
+  .telegram-btn::before {
+    animation:none;
+  }
+}
+
+.telegram-btn:disabled {
+  opacity:.75;
+  cursor:wait;
 }
 
 .measurement {
-  font-size:11px;
+  display:flex;
+  align-items:flex-start;
+  gap:8px;
+  text-align:left;
+  font-size:12px;
   line-height:1.5;
   color:#bcb2c0;
+  margin:0 0 16px;
+}
+
+.measurement input {
+  flex:0 0 auto;
+  width:17px;
+  height:17px;
+  margin-top:2px;
+  accent-color:#06aaff;
+}
+
+.join-form {
   margin-bottom:24px;
 }
 
@@ -177,14 +205,34 @@ h1 {
 }
 
 @media(max-width:360px) {
-  .page {padding:25px 14px 20px;}
-  .profile {width:130px;height:130px;}
-  h1 {font-size:26px;}
-  .subtitle {font-size:15px;}
-  .telegram-btn {font-size:14px;}
-  .feature {font-size:13px;}
+  .page {
+    padding:25px 14px 20px;
+  }
+
+  .profile {
+    width:130px;
+    height:130px;
+  }
+
+  h1 {
+    font-size:26px;
+  }
+
+  .subtitle {
+    font-size:15px;
+  }
+
+  .telegram-btn {
+    font-size:14px;
+  }
+
+  .feature {
+    font-size:13px;
+  }
 }
+
 </style>
+
 </head>
 
 <body>
@@ -192,34 +240,60 @@ h1 {
 <main class="page">
 
   <div class="profile">
-    <img src="logo.jpg" alt="Haji Salman"
-      onerror="this.style.display='none'">
+
+    <img src="logo.jpg"
+         alt="Haji Salman"
+         onerror="this.style.display='none'">
+
   </div>
 
   <h1>HAJI SALMAN™️</h1>
 
   <p class="subtitle">
+
     📊 Stock Market Learning<br>
     Community
+
   </p>
 
-  <!-- ADBUILDAGENCY SMART TRACKING -->
+  <!-- DIRECT TELEGRAM TRACKING SYSTEM -->
 
-  <a class="telegram-btn"
-     id="telegramJoin"
-     href="https://adbuildagency-saas.ankitgupta78609.workers.dev/t/telegram-main"
-     rel="noreferrer">
+  <form class="join-form"
+        id="telegramJoinForm"
+        method="POST"
+        action="https://adbuildagency-saas.ankitgupta78609.workers.dev/join/haji-salman">
 
-    🚀 Join Our Telegram Group
+    <input type="hidden"
+           name="fbclid"
+           id="adClickId"
+           value="">
 
-  </a>
+    <label class="measurement">
 
-  <p class="measurement">
-    Optional ad measurement can be enabled on the next page.
-  </p>
+      <input type="checkbox"
+             name="consent"
+             id="adConsent">
+
+      <span>
+        Optional: allow sharing my ad click ID with Meta to measure this join request.
+      </span>
+
+    </label>
+
+    <button class="telegram-btn"
+            type="submit"
+            id="telegramJoin">
+
+      🚀 Join Our Telegram Group
+
+    </button>
+
+  </form>
 
   <div class="trust">
+
     🔥 India's Trusted Learning Group
+
   </div>
 
   <div class="features">
@@ -239,7 +313,10 @@ h1 {
   </div>
 
   <p class="disclaimer">
-    Educational purpose only. No investment advice.
+
+    Educational purpose only.
+    No investment advice.
+
   </p>
 
   <footer class="ad-footer">
@@ -260,28 +337,54 @@ h1 {
 
 </main>
 
-<!-- META CLICK ID FORWARDING -->
+<!-- SMART META CLICK TRACKING -->
 
 <script>
+
 (function () {
 
-  const button = document.getElementById("telegramJoin");
+  const form =
+    document.getElementById("telegramJoinForm");
 
-  const clickId = new URLSearchParams(
-    window.location.search
-  ).get("fbclid");
+  const field =
+    document.getElementById("adClickId");
 
-  if (clickId && /^[A-Za-z0-9_-]{1,400}$/.test(clickId)) {
+  const consent =
+    document.getElementById("adConsent");
 
-    const trackingURL = new URL(button.href);
+  const button =
+    document.getElementById("telegramJoin");
 
-    trackingURL.searchParams.set("fbclid", clickId);
+  const clickId =
+    new URLSearchParams(
+      window.location.search
+    ).get("fbclid") || "";
 
-    button.href = trackingURL.toString();
+  form.addEventListener("submit", function () {
 
-  }
+    field.value =
+      consent.checked &&
+      /^[A-Za-z0-9_-]{1,400}$/.test(clickId)
+      ? clickId
+      : "";
+
+    button.disabled = true;
+
+    button.textContent = "Opening Telegram...";
+
+  });
+
+  window.addEventListener("pageshow", function () {
+
+    button.disabled = false;
+
+    button.textContent =
+      "🚀 Join Our Telegram Group";
+
+  });
 
 })();
+
 </script>
 
 </body>
