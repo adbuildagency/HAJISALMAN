@@ -234,6 +234,7 @@ h1 {
 }
 
 </style>
+
 </head>
 
 <body>
@@ -241,9 +242,12 @@ h1 {
 <main class="page">
 
   <div class="profile">
-    <img src="logo.jpg"
-         alt="Haji Salman"
-         onerror="this.style.display='none'">
+
+    <img
+      src="logo.jpg"
+      alt="Haji Salman"
+      onerror="this.style.display='none'">
+
   </div>
 
   <h1>HAJI SALMAN™️</h1>
@@ -253,7 +257,7 @@ h1 {
     Community
   </p>
 
-  <!-- DIRECT TELEGRAM TRACKING -->
+  <!-- TELEGRAM TRACKING FORM -->
 
   <form
     class="join-form"
@@ -275,8 +279,11 @@ h1 {
         id="adConsent">
 
       <span>
-        Optional: allow sharing my ad click ID
-        with Meta to measure this join request.
+        Optional: allow Meta to measure this page
+        view and, if I request to join, share my
+        ad click ID for conversion measurement.
+        Meta may receive browser, page and cookie
+        data. You can join without enabling this.
       </span>
 
     </label>
@@ -335,6 +342,8 @@ h1 {
 
 </main>
 
+<!-- META PIXEL AND TELEGRAM TRACKING -->
+
 <script>
 
 (function () {
@@ -354,6 +363,91 @@ h1 {
   const clickId =
     new URLSearchParams(window.location.search)
       .get("fbclid") || "";
+
+  const pixelId = "1425061576172300";
+
+  let pixelStarted = false;
+  let pageViewSent = false;
+
+  function updatePixelConsent() {
+
+    if (!consent.checked) {
+
+      if (
+        pixelStarted &&
+        typeof window.fbq === "function"
+      ) {
+
+        window.fbq("consent", "revoke");
+      }
+
+      return;
+    }
+
+    if (!pixelStarted) {
+
+      const fbq = function () {
+
+        if (fbq.callMethod) {
+
+          fbq.callMethod.apply(fbq, arguments);
+
+        } else {
+
+          fbq.queue.push(arguments);
+        }
+      };
+
+      fbq.push = fbq;
+      fbq.loaded = true;
+      fbq.version = "2.0";
+      fbq.queue = [];
+
+      window.fbq = fbq;
+      window._fbq = fbq;
+
+      const script =
+        document.createElement("script");
+
+      script.async = true;
+
+      script.src =
+        "https://connect.facebook.net/en_US/fbevents.js";
+
+      document.head.appendChild(script);
+
+      fbq("consent", "grant");
+
+      fbq(
+        "set",
+        "autoConfig",
+        false,
+        pixelId
+      );
+
+      fbq("init", pixelId);
+
+      pixelStarted = true;
+
+    } else {
+
+      window.fbq("consent", "grant");
+    }
+
+    if (!pageViewSent) {
+
+      window.fbq("track", "PageView");
+
+      pageViewSent = true;
+    }
+  }
+
+  consent.checked = false;
+
+  consent.addEventListener(
+    "change",
+    updatePixelConsent
+  );
 
   form.addEventListener("submit", function () {
 
